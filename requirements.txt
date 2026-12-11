@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cu130
+tensorflow>=2.22.0
+keras>=3.16.0
+torch>=2.14.1
+ultralytics
+opencv-python>=5.1.0.95
+numpy>=2.5.5
+matplotlib>=3.11.2
+seaborn>=0.13.2
+scikit-learn>=1.10.0
+requests>=2.34.2
