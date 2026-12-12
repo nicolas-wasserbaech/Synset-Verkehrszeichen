@@ -1,0 +1,1490 @@
+{
+  "hinweis": "box = [x1, y1, x2, y2] in Pixeln des Originalbilds",
+  "eingabe_hoehe": 544,
+  "eingabe_breite": 960,
+  "konfidenz_min": 0.5,
+  "nms_iou": 0.7,
+  "rand": 0.25,
+  "bilder": [
+    {
+      "datei": "00600.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [],
+      "wahr": []
+    },
+    {
+      "datei": "00607.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            887.48,
+            467.62,
+            951.85,
+            525.8
+          ],
+          "konfidenz": 0.8771,
+          "klasse": 24,
+          "klassen_konfidenz": 0.9997
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            888,
+            472,
+            950,
+            526
+          ],
+          "klasse": 24
+        }
+      ]
+    },
+    {
+      "datei": "00614.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [],
+      "wahr": []
+    },
+    {
+      "datei": "00615.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            879.38,
+            529.94,
+            925.66,
+            572.83
+          ],
+          "konfidenz": 0.8544,
+          "klasse": 18,
+          "klassen_konfidenz": 0.9999
+        },
+        {
+          "box": [
+            374.15,
+            532.17,
+            422.18,
+            574.41
+          ],
+          "konfidenz": 0.8533,
+          "klasse": 18,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            385.47,
+            572.71,
+            413.78,
+            600.37
+          ],
+          "konfidenz": 0.8423,
+          "klasse": 8,
+          "klassen_konfidenz": 0.9998
+        },
+        {
+          "box": [
+            890.1,
+            572.49,
+            916.99,
+            598.99
+          ],
+          "konfidenz": 0.8278,
+          "klasse": 8,
+          "klassen_konfidenz": 0.9999
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            881,
+            530,
+            926,
+            572
+          ],
+          "klasse": 18
+        },
+        {
+          "box": [
+            890,
+            572,
+            918,
+            600
+          ],
+          "klasse": 8
+        },
+        {
+          "box": [
+            375,
+            531,
+            421,
+            574
+          ],
+          "klasse": 18
+        },
+        {
+          "box": [
+            386,
+            571,
+            413,
+            600
+          ],
+          "klasse": 8
+        }
+      ]
+    },
+    {
+      "datei": "00616.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            876.7,
+            540.78,
+            902.86,
+            567.77
+          ],
+          "konfidenz": 0.8298,
+          "klasse": 32,
+          "klassen_konfidenz": 0.9994
+        },
+        {
+          "box": [
+            438.24,
+            560.36,
+            463.97,
+            585.33
+          ],
+          "konfidenz": 0.7529,
+          "klasse": 32,
+          "klassen_konfidenz": 0.9992
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            437,
+            558,
+            463,
+            584
+          ],
+          "klasse": 32
+        },
+        {
+          "box": [
+            876,
+            541,
+            904,
+            569
+          ],
+          "klasse": 32
+        }
+      ]
+    },
+    {
+      "datei": "00617.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [],
+      "wahr": []
+    },
+    {
+      "datei": "00618.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [],
+      "wahr": []
+    },
+    {
+      "datei": "00622.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            814.87,
+            422.96,
+            859.12,
+            464.51
+          ],
+          "konfidenz": 0.8401,
+          "klasse": 22,
+          "klassen_konfidenz": 0.9999
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            814,
+            424,
+            860,
+            465
+          ],
+          "klasse": 22
+        }
+      ]
+    },
+    {
+      "datei": "00656.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            574.7,
+            464.35,
+            598.51,
+            489.45
+          ],
+          "konfidenz": 0.8322,
+          "klasse": 15,
+          "klassen_konfidenz": 1.0
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            574,
+            465,
+            599,
+            490
+          ],
+          "klasse": 15
+        }
+      ]
+    },
+    {
+      "datei": "00657.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            992.01,
+            400.19,
+            1025.07,
+            434.89
+          ],
+          "konfidenz": 0.8658,
+          "klasse": 16,
+          "klassen_konfidenz": 1.0
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            991,
+            400,
+            1026,
+            435
+          ],
+          "klasse": 16
+        }
+      ]
+    },
+    {
+      "datei": "00671.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            841.18,
+            348.17,
+            889.94,
+            394.19
+          ],
+          "konfidenz": 0.8588,
+          "klasse": 26,
+          "klassen_konfidenz": 0.9999
+        },
+        {
+          "box": [
+            846.25,
+            393.54,
+            882.39,
+            428.75
+          ],
+          "konfidenz": 0.8522,
+          "klasse": 2,
+          "klassen_konfidenz": 0.999
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            839,
+            348,
+            892,
+            394
+          ],
+          "klasse": 26
+        },
+        {
+          "box": [
+            846,
+            393,
+            883,
+            430
+          ],
+          "klasse": 2
+        }
+      ]
+    },
+    {
+      "datei": "00675.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            641.76,
+            502.89,
+            676.79,
+            537.85
+          ],
+          "konfidenz": 0.8536,
+          "klasse": 38,
+          "klassen_konfidenz": 0.9993
+        },
+        {
+          "box": [
+            1012.66,
+            420.33,
+            1037.69,
+            446.81
+          ],
+          "konfidenz": 0.8481,
+          "klasse": 40,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            1008.8,
+            387.66,
+            1042.18,
+            420.68
+          ],
+          "konfidenz": 0.8309,
+          "klasse": 13,
+          "klassen_konfidenz": 1.0
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            641,
+            503,
+            676,
+            538
+          ],
+          "klasse": 38
+        },
+        {
+          "box": [
+            1008,
+            388,
+            1043,
+            422
+          ],
+          "klasse": 13
+        },
+        {
+          "box": [
+            1012,
+            421,
+            1037,
+            447
+          ],
+          "klasse": 40
+        }
+      ]
+    },
+    {
+      "datei": "00679.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            704.89,
+            342.45,
+            768.35,
+            406.67
+          ],
+          "konfidenz": 0.878,
+          "klasse": 14,
+          "klassen_konfidenz": 0.9993
+        },
+        {
+          "box": [
+            720.27,
+            408.84,
+            758.8,
+            450.99
+          ],
+          "konfidenz": 0.8601,
+          "klasse": 33,
+          "klassen_konfidenz": 0.9997
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            720,
+            409,
+            759,
+            450
+          ],
+          "klasse": 33
+        },
+        {
+          "box": [
+            705,
+            343,
+            768,
+            406
+          ],
+          "klasse": 14
+        }
+      ]
+    },
+    {
+      "datei": "00682.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            884.79,
+            421.95,
+            928.27,
+            466.01
+          ],
+          "konfidenz": 0.884,
+          "klasse": 35,
+          "klassen_konfidenz": 0.9732
+        },
+        {
+          "box": [
+            279.34,
+            425.19,
+            321.28,
+            467.23
+          ],
+          "konfidenz": 0.8617,
+          "klasse": 35,
+          "klassen_konfidenz": 0.9895
+        },
+        {
+          "box": [
+            261.79,
+            485.75,
+            289.97,
+            514.75
+          ],
+          "konfidenz": 0.8472,
+          "klasse": 38,
+          "klassen_konfidenz": 0.9977
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            278,
+            426,
+            319,
+            467
+          ],
+          "klasse": 35
+        },
+        {
+          "box": [
+            885,
+            421,
+            930,
+            466
+          ],
+          "klasse": 35
+        },
+        {
+          "box": [
+            261,
+            486,
+            290,
+            515
+          ],
+          "klasse": 38
+        }
+      ]
+    },
+    {
+      "datei": "00703.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            1000.95,
+            361.51,
+            1041.38,
+            402.0
+          ],
+          "konfidenz": 0.8811,
+          "klasse": 1,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            994.33,
+            310.47,
+            1051.24,
+            362.83
+          ],
+          "konfidenz": 0.8751,
+          "klasse": 28,
+          "klassen_konfidenz": 0.9998
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            994,
+            311,
+            1051,
+            363
+          ],
+          "klasse": 28
+        },
+        {
+          "box": [
+            1001,
+            360,
+            1042,
+            401
+          ],
+          "klasse": 1
+        }
+      ]
+    },
+    {
+      "datei": "00723.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            746.69,
+            358.12,
+            799.95,
+            407.72
+          ],
+          "konfidenz": 0.8652,
+          "klasse": 23,
+          "klassen_konfidenz": 0.9991
+        },
+        {
+          "box": [
+            180.33,
+            363.81,
+            236.87,
+            415.9
+          ],
+          "konfidenz": 0.8638,
+          "klasse": 23,
+          "klassen_konfidenz": 0.9997
+        },
+        {
+          "box": [
+            696.4,
+            424.78,
+            714.67,
+            444.89
+          ],
+          "konfidenz": 0.7934,
+          "klasse": 4,
+          "klassen_konfidenz": 0.9999
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            746,
+            360,
+            800,
+            408
+          ],
+          "klasse": 23
+        },
+        {
+          "box": [
+            180,
+            366,
+            236,
+            414
+          ],
+          "klasse": 23
+        },
+        {
+          "box": [
+            696,
+            424,
+            717,
+            446
+          ],
+          "klasse": 4
+        }
+      ]
+    },
+    {
+      "datei": "00725.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            550.61,
+            596.89,
+            577.26,
+            622.38
+          ],
+          "konfidenz": 0.5403,
+          "klasse": 39,
+          "klassen_konfidenz": 0.9987
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            552,
+            599,
+            573,
+            621
+          ],
+          "klasse": 39
+        }
+      ]
+    },
+    {
+      "datei": "00740.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            489.03,
+            512.21,
+            533.06,
+            558.44
+          ],
+          "konfidenz": 0.8772,
+          "klasse": 5,
+          "klassen_konfidenz": 0.9998
+        },
+        {
+          "box": [
+            1163.35,
+            509.88,
+            1212.64,
+            560.16
+          ],
+          "konfidenz": 0.872,
+          "klasse": 5,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            1071.59,
+            555.12,
+            1094.58,
+            576.84
+          ],
+          "konfidenz": 0.7852,
+          "klasse": 13,
+          "klassen_konfidenz": 1.0
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            1163,
+            510,
+            1213,
+            560
+          ],
+          "klasse": 5
+        },
+        {
+          "box": [
+            489,
+            513,
+            534,
+            558
+          ],
+          "klasse": 5
+        },
+        {
+          "box": [
+            1071,
+            554,
+            1094,
+            577
+          ],
+          "klasse": 13
+        }
+      ]
+    },
+    {
+      "datei": "00742.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            334.71,
+            562.25,
+            367.39,
+            596.43
+          ],
+          "konfidenz": 0.8523,
+          "klasse": 7,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            960.64,
+            553.47,
+            995.36,
+            587.59
+          ],
+          "konfidenz": 0.8518,
+          "klasse": 7,
+          "klassen_konfidenz": 1.0
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            334,
+            562,
+            368,
+            596
+          ],
+          "klasse": 7
+        },
+        {
+          "box": [
+            960,
+            554,
+            995,
+            587
+          ],
+          "klasse": 7
+        }
+      ]
+    },
+    {
+      "datei": "00746.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            1137.13,
+            536.22,
+            1182.4,
+            580.2
+          ],
+          "konfidenz": 0.8795,
+          "klasse": 10,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            235.42,
+            514.49,
+            280.71,
+            561.11
+          ],
+          "konfidenz": 0.8727,
+          "klasse": 10,
+          "klassen_konfidenz": 0.9998
+        },
+        {
+          "box": [
+            1135.69,
+            491.95,
+            1180.12,
+            536.18
+          ],
+          "konfidenz": 0.8681,
+          "klasse": 8,
+          "klassen_konfidenz": 0.9751
+        },
+        {
+          "box": [
+            235.61,
+            468.47,
+            280.52,
+            514.78
+          ],
+          "konfidenz": 0.8646,
+          "klasse": 8,
+          "klassen_konfidenz": 0.9828
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            1135,
+            492,
+            1181,
+            537
+          ],
+          "klasse": 8
+        },
+        {
+          "box": [
+            235,
+            469,
+            281,
+            515
+          ],
+          "klasse": 8
+        },
+        {
+          "box": [
+            236,
+            515,
+            280,
+            561
+          ],
+          "klasse": 10
+        },
+        {
+          "box": [
+            1138,
+            537,
+            1182,
+            579
+          ],
+          "klasse": 10
+        }
+      ]
+    },
+    {
+      "datei": "00747.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            1145.6,
+            503.92,
+            1195.25,
+            554.18
+          ],
+          "konfidenz": 0.8642,
+          "klasse": 6,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            298.76,
+            488.22,
+            346.18,
+            538.96
+          ],
+          "konfidenz": 0.8459,
+          "klasse": 6,
+          "klassen_konfidenz": 1.0
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            298,
+            489,
+            345,
+            538
+          ],
+          "klasse": 6
+        },
+        {
+          "box": [
+            1148,
+            506,
+            1196,
+            553
+          ],
+          "klasse": 6
+        }
+      ]
+    },
+    {
+      "datei": "00755.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            1085.62,
+            294.97,
+            1211.71,
+            416.36
+          ],
+          "konfidenz": 0.8967,
+          "klasse": 12,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            853.38,
+            518.8,
+            882.72,
+            549.1
+          ],
+          "konfidenz": 0.8398,
+          "klasse": 1,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            562.52,
+            595.5,
+            593.11,
+            625.18
+          ],
+          "konfidenz": 0.8278,
+          "klasse": 38,
+          "klassen_konfidenz": 0.9994
+        },
+        {
+          "box": [
+            857.75,
+            563.13,
+            877.91,
+            587.42
+          ],
+          "konfidenz": 0.5667,
+          "klasse": 9,
+          "klassen_konfidenz": 0.383
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            1084,
+            294,
+            1208,
+            418
+          ],
+          "klasse": 12
+        },
+        {
+          "box": [
+            852,
+            518,
+            883,
+            549
+          ],
+          "klasse": 1
+        },
+        {
+          "box": [
+            563,
+            595,
+            593,
+            625
+          ],
+          "klasse": 38
+        }
+      ]
+    },
+    {
+      "datei": "00770.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            1056.44,
+            502.36,
+            1094.79,
+            540.63
+          ],
+          "konfidenz": 0.8371,
+          "klasse": 41,
+          "klassen_konfidenz": 0.9982
+        },
+        {
+          "box": [
+            525.17,
+            579.43,
+            553.6,
+            606.53
+          ],
+          "konfidenz": 0.8149,
+          "klasse": 38,
+          "klassen_konfidenz": 0.7353
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            1059,
+            503,
+            1095,
+            539
+          ],
+          "klasse": 41
+        },
+        {
+          "box": [
+            468,
+            535,
+            497,
+            564
+          ],
+          "klasse": 17
+        },
+        {
+          "box": [
+            526,
+            578,
+            555,
+            607
+          ],
+          "klasse": 38
+        }
+      ]
+    },
+    {
+      "datei": "00780.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            365.09,
+            465.8,
+            466.35,
+            559.45
+          ],
+          "konfidenz": 0.9039,
+          "klasse": 25,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            1143.41,
+            488.97,
+            1234.8,
+            577.32
+          ],
+          "konfidenz": 0.8979,
+          "klasse": 25,
+          "klassen_konfidenz": 0.9999
+        },
+        {
+          "box": [
+            378.84,
+            557.22,
+            443.83,
+            621.24
+          ],
+          "konfidenz": 0.8924,
+          "klasse": 3,
+          "klassen_konfidenz": 0.9999
+        },
+        {
+          "box": [
+            1165.26,
+            572.24,
+            1227.26,
+            636.89
+          ],
+          "konfidenz": 0.8879,
+          "klasse": 3,
+          "klassen_konfidenz": 1.0
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            365,
+            468,
+            466,
+            558
+          ],
+          "klasse": 25
+        },
+        {
+          "box": [
+            1165,
+            572,
+            1227,
+            636
+          ],
+          "klasse": 3
+        },
+        {
+          "box": [
+            1142,
+            487,
+            1237,
+            575
+          ],
+          "klasse": 25
+        },
+        {
+          "box": [
+            380,
+            557,
+            444,
+            621
+          ],
+          "klasse": 3
+        }
+      ]
+    },
+    {
+      "datei": "00787.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            1001.95,
+            422.68,
+            1088.4,
+            497.03
+          ],
+          "konfidenz": 0.8996,
+          "klasse": 11,
+          "klassen_konfidenz": 0.9999
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            1003,
+            422,
+            1090,
+            497
+          ],
+          "klasse": 11
+        },
+        {
+          "box": [
+            377,
+            595,
+            393,
+            613
+          ],
+          "klasse": 18
+        }
+      ]
+    },
+    {
+      "datei": "00791.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            984.89,
+            410.72,
+            1061.92,
+            489.31
+          ],
+          "konfidenz": 0.9166,
+          "klasse": 4,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            903.14,
+            468.89,
+            964.19,
+            521.79
+          ],
+          "konfidenz": 0.8665,
+          "klasse": 30,
+          "klassen_konfidenz": 1.0
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            906,
+            469,
+            961,
+            519
+          ],
+          "klasse": 30
+        },
+        {
+          "box": [
+            985,
+            412,
+            1062,
+            489
+          ],
+          "klasse": 4
+        }
+      ]
+    },
+    {
+      "datei": "00797.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            830.92,
+            454.49,
+            866.83,
+            490.05
+          ],
+          "konfidenz": 0.8301,
+          "klasse": 37,
+          "klassen_konfidenz": 0.9877
+        },
+        {
+          "box": [
+            822.97,
+            415.56,
+            868.34,
+            456.42
+          ],
+          "konfidenz": 0.822,
+          "klasse": 13,
+          "klassen_konfidenz": 0.9997
+        },
+        {
+          "box": [
+            395.29,
+            494.47,
+            424.54,
+            522.58
+          ],
+          "konfidenz": 0.8212,
+          "klasse": 34,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            391.28,
+            465.43,
+            427.87,
+            497.42
+          ],
+          "konfidenz": 0.8166,
+          "klasse": 13,
+          "klassen_konfidenz": 0.9998
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            832,
+            456,
+            866,
+            489
+          ],
+          "klasse": 37
+        },
+        {
+          "box": [
+            396,
+            494,
+            423,
+            522
+          ],
+          "klasse": 34
+        },
+        {
+          "box": [
+            391,
+            466,
+            428,
+            500
+          ],
+          "klasse": 13
+        },
+        {
+          "box": [
+            822,
+            417,
+            868,
+            457
+          ],
+          "klasse": 13
+        }
+      ]
+    },
+    {
+      "datei": "00839.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            1233.7,
+            296.7,
+            1278.55,
+            343.99
+          ],
+          "konfidenz": 0.877,
+          "klasse": 2,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            301.72,
+            363.99,
+            346.09,
+            409.88
+          ],
+          "konfidenz": 0.8758,
+          "klasse": 2,
+          "klassen_konfidenz": 1.0
+        },
+        {
+          "box": [
+            305.4,
+            409.19,
+            346.78,
+            453.04
+          ],
+          "konfidenz": 0.8725,
+          "klasse": 9,
+          "klassen_konfidenz": 0.999
+        },
+        {
+          "box": [
+            1234.15,
+            343.73,
+            1279.81,
+            390.58
+          ],
+          "konfidenz": 0.8719,
+          "klasse": 9,
+          "klassen_konfidenz": 1.0
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            1234,
+            297,
+            1279,
+            342
+          ],
+          "klasse": 2
+        },
+        {
+          "box": [
+            1234,
+            343,
+            1280,
+            388
+          ],
+          "klasse": 9
+        },
+        {
+          "box": [
+            303,
+            365,
+            346,
+            409
+          ],
+          "klasse": 2
+        },
+        {
+          "box": [
+            305,
+            409,
+            348,
+            454
+          ],
+          "klasse": 9
+        }
+      ]
+    },
+    {
+      "datei": "00852.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            1090.56,
+            277.29,
+            1141.55,
+            326.56
+          ],
+          "konfidenz": 0.8695,
+          "klasse": 29,
+          "klassen_konfidenz": 0.9963
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            1091,
+            278,
+            1143,
+            328
+          ],
+          "klasse": 29
+        }
+      ]
+    },
+    {
+      "datei": "00863.png",
+      "breite": 1360,
+      "hoehe": 800,
+      "erkannt": [
+        {
+          "box": [
+            1222.28,
+            377.94,
+            1258.08,
+            414.06
+          ],
+          "konfidenz": 0.6643,
+          "klasse": 42,
+          "klassen_konfidenz": 0.9977
+        }
+      ],
+      "wahr": [
+        {
+          "box": [
+            420,
+            413,
+            455,
+            448
+          ],
+          "klasse": 42
+        },
+        {
+          "box": [
+            1222,
+            378,
+            1257,
+            414
+          ],
+          "klasse": 42
+        }
+      ]
+    }
+  ]
+}

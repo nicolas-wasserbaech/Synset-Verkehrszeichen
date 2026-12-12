@@ -1,0 +1,260 @@
+[
+  {
+    "id": 0,
+    "name": "Tempo 20",
+    "datensatz_name": "Geschwindigkeit20",
+    "bild": "zeichen_00"
+  },
+  {
+    "id": 1,
+    "name": "Tempo 30",
+    "datensatz_name": "Geschwindigkeit30",
+    "bild": "zeichen_01"
+  },
+  {
+    "id": 2,
+    "name": "Tempo 50",
+    "datensatz_name": "Geschwindigkeit50",
+    "bild": "zeichen_02"
+  },
+  {
+    "id": 3,
+    "name": "Tempo 60",
+    "datensatz_name": "Geschwindigkeit60",
+    "bild": "zeichen_03"
+  },
+  {
+    "id": 4,
+    "name": "Tempo 70",
+    "datensatz_name": "Geschwindigkeit70",
+    "bild": "zeichen_04"
+  },
+  {
+    "id": 5,
+    "name": "Tempo 80",
+    "datensatz_name": "Geschwindigkeit80",
+    "bild": "zeichen_05"
+  },
+  {
+    "id": 6,
+    "name": "Ende Tempo 80",
+    "datensatz_name": "EndeGeschwindigkeit80",
+    "bild": "zeichen_06"
+  },
+  {
+    "id": 7,
+    "name": "Tempo 100",
+    "datensatz_name": "Geschwindigkeit100",
+    "bild": "zeichen_07"
+  },
+  {
+    "id": 8,
+    "name": "Tempo 120",
+    "datensatz_name": "Geschwindigkeit120",
+    "bild": "zeichen_08"
+  },
+  {
+    "id": 9,
+    "name": "Überholverbot",
+    "datensatz_name": "Ueberholverbot",
+    "bild": "zeichen_09"
+  },
+  {
+    "id": 10,
+    "name": "Überholverbot für Lkw",
+    "datensatz_name": "UeberholverbotKraftfahrzeuge",
+    "bild": "zeichen_10"
+  },
+  {
+    "id": 11,
+    "name": "Vorfahrt",
+    "datensatz_name": "Vorfahrt",
+    "bild": "zeichen_11"
+  },
+  {
+    "id": 12,
+    "name": "Vorfahrtstraße",
+    "datensatz_name": "Vorfahrtsstrasse",
+    "bild": "zeichen_12"
+  },
+  {
+    "id": 13,
+    "name": "Vorfahrt gewähren",
+    "datensatz_name": "VorfahrtGewaehren",
+    "bild": "zeichen_13"
+  },
+  {
+    "id": 14,
+    "name": "Stop",
+    "datensatz_name": "Stop",
+    "bild": "zeichen_14"
+  },
+  {
+    "id": 15,
+    "name": "Verbot für Fahrzeuge aller Art",
+    "datensatz_name": "VerbotFahrzeugeAllerArt",
+    "bild": "zeichen_15"
+  },
+  {
+    "id": 16,
+    "name": "Verbot für Fahrzeuge über 3,5 t",
+    "datensatz_name": "VerbotFuerKraftfahrzeugeUeberDreiKommaFuenfTonnen",
+    "bild": "zeichen_16"
+  },
+  {
+    "id": 17,
+    "name": "Verbot der Einfahrt",
+    "datensatz_name": "VerbotDerEinfahrt",
+    "bild": "zeichen_17"
+  },
+  {
+    "id": 18,
+    "name": "Gefahrenstelle",
+    "datensatz_name": "Gefahrenstelle",
+    "bild": "zeichen_18"
+  },
+  {
+    "id": 19,
+    "name": "Kurve links",
+    "datensatz_name": "KurveLinks",
+    "bild": "zeichen_19"
+  },
+  {
+    "id": 20,
+    "name": "Kurve rechts",
+    "datensatz_name": "KurveRechts",
+    "bild": "zeichen_20"
+  },
+  {
+    "id": 21,
+    "name": "Doppelkurve",
+    "datensatz_name": "DoppelkurveZunaechstLinks",
+    "bild": "zeichen_21"
+  },
+  {
+    "id": 22,
+    "name": "Unebene Fahrbahn",
+    "datensatz_name": "UnebeneFahrbahn",
+    "bild": "zeichen_22"
+  },
+  {
+    "id": 23,
+    "name": "Schleuder- oder Rutschgefahr",
+    "datensatz_name": "SchleuderOderRutschgefahr",
+    "bild": "zeichen_23"
+  },
+  {
+    "id": 24,
+    "name": "Verengte Fahrbahn rechts",
+    "datensatz_name": "EinseitigVerengteFahrbahnRechts",
+    "bild": "zeichen_24"
+  },
+  {
+    "id": 25,
+    "name": "Arbeitsstelle",
+    "datensatz_name": "Arbeitsstelle",
+    "bild": "zeichen_25"
+  },
+  {
+    "id": 26,
+    "name": "Ampel",
+    "datensatz_name": "Lichtzeichenanlage",
+    "bild": "zeichen_26"
+  },
+  {
+    "id": 27,
+    "name": "Fußgänger",
+    "datensatz_name": "FussgaengerRechts",
+    "bild": "zeichen_27"
+  },
+  {
+    "id": 28,
+    "name": "Kinder",
+    "datensatz_name": "KinderRechts",
+    "bild": "zeichen_28"
+  },
+  {
+    "id": 29,
+    "name": "Radverkehr",
+    "datensatz_name": "RadverkehrRechts",
+    "bild": "zeichen_29"
+  },
+  {
+    "id": 30,
+    "name": "Schnee- oder Eisglätte",
+    "datensatz_name": "SchneeOderEisglaette",
+    "bild": "zeichen_30"
+  },
+  {
+    "id": 31,
+    "name": "Wildwechsel",
+    "datensatz_name": "WildwechselRechts",
+    "bild": "zeichen_31"
+  },
+  {
+    "id": 32,
+    "name": "Ende aller Verbote",
+    "datensatz_name": "EndeSaemtlicherBegrenzungen",
+    "bild": "zeichen_32"
+  },
+  {
+    "id": 33,
+    "name": "Fahrtrichtung rechts",
+    "datensatz_name": "VorgeschriebeneFahrtrichtungRechts",
+    "bild": "zeichen_33"
+  },
+  {
+    "id": 34,
+    "name": "Fahrtrichtung links",
+    "datensatz_name": "VorgeschriebeneFahrtrichtungLinks",
+    "bild": "zeichen_34"
+  },
+  {
+    "id": 35,
+    "name": "Fahrtrichtung geradeaus",
+    "datensatz_name": "VorgeschriebeneFahrtrichtungGeradeaus",
+    "bild": "zeichen_35"
+  },
+  {
+    "id": 36,
+    "name": "Geradeaus oder rechts",
+    "datensatz_name": "VorgeschriebeneFahrtrichtungGeradeausOderRechts",
+    "bild": "zeichen_36"
+  },
+  {
+    "id": 37,
+    "name": "Geradeaus oder links",
+    "datensatz_name": "VorgeschriebeneFahrtrichtungGeradeausOderLinks",
+    "bild": "zeichen_37"
+  },
+  {
+    "id": 38,
+    "name": "Rechts vorbeifahren",
+    "datensatz_name": "VorgeschriebeneVorbeifahrtRechts",
+    "bild": "zeichen_38"
+  },
+  {
+    "id": 39,
+    "name": "Links vorbeifahren",
+    "datensatz_name": "VorgeschriebeneVorbeifahrtLinks",
+    "bild": "zeichen_39"
+  },
+  {
+    "id": 40,
+    "name": "Kreisverkehr",
+    "datensatz_name": "Kreisverkehr",
+    "bild": "zeichen_40"
+  },
+  {
+    "id": 41,
+    "name": "Ende Überholverbot",
+    "datensatz_name": "EndeUeberholverbot",
+    "bild": "zeichen_41"
+  },
+  {
+    "id": 42,
+    "name": "Ende Überholverbot für Lkw",
+    "datensatz_name": "EndeUeberholverbotKraftfahrzeuge",
+    "bild": "zeichen_42"
+  }
+]

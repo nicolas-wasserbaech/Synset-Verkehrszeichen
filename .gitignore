@@ -2,3 +2,9 @@
 __pycache__/
 /model/runs/
 /yolo26n.pt
+/ios/Testdaten/*.png
+/ios/*.xcodeproj/
+/ios/build/
+DerivedData/
+xcuserdata/
+.DS_Store
