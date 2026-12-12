@@ -34,6 +34,12 @@ class_labels = sorted(
     key=lambda d: int(d.split('_')[0])
 )
 
+def resize_img(img, groesse=64):
+    # INTER_AREA mittelt beim Verkleinern über alle Pixel, so bleiben Details wie Ziffern erhalten.
+    # Zum Vergrößern ist INTER_LINEAR besser. yolo_bb_detection.py muss genauso skalieren.
+    verkleinern = min(img.shape[:2]) > groesse
+    return cv2.resize(img, (groesse, groesse), interpolation=cv2.INTER_AREA if verkleinern else cv2.INTER_LINEAR)
+
 def load_split(csv_name):
     """Lädt die Bilder, die in einer Split-CSV des Datensatzes stehen.
     Jede Zeile ist ein relativer Pfad wie 'Cycles\\0_Geschwindigkeit20\\0_cycles.png'."""
@@ -50,8 +56,7 @@ def load_split(csv_name):
             img = cv2.imread(img_path)
             if img is None:
                 raise FileNotFoundError(f'Bild aus {csv_name} nicht lesbar: {img_path}')
-            img = cv2.resize(img, (64, 64))  # auf 64x64 skalieren
-            x.append(img)
+            x.append(resize_img(img))  # auf 64x64 skalieren
             y.append(int(parts[1].split('_')[0]))  # Klassen-ID aus dem Ordnernamen
     return np.array(x), np.array(y)
 
@@ -71,11 +76,50 @@ def conv_block(x, filter):
 
 anzahl_klassen = 43
 
+def augmentieren(x):
+    """Verändert jedes Bild eines Batches (N, H, W, 3; Werte 0-255) zufällig, direkt auf der GPU.
+    Kein Spiegeln, sonst würde z.B. aus "Fahrtrichtung rechts" "Fahrtrichtung links"."""
+    n = len(x)
+    def zufall(grenze, *form):   # gleichverteilt in [-grenze, grenze]
+        return (torch.rand(n, *form, device=x.device) * 2 - 1) * grenze
+
+    winkel = torch.deg2rad(zufall(11))     # bis 11 Grad drehen
+    zoom = 1 + zufall(0.15)                # bis 15 % größer/kleiner
+    cos, sin = torch.cos(winkel) * zoom, torch.sin(winkel) * zoom
+    tx, ty = zufall(0.2), zufall(0.2)      # bis 10 % verschieben (Koordinaten gehen von -1 bis 1)
+    theta = torch.stack([torch.stack([cos, -sin, tx], dim=1), torch.stack([sin, cos, ty], dim=1)], dim=1)
+    x = x.permute(0, 3, 1, 2)
+    grid = torch.nn.functional.affine_grid(theta, x.shape, align_corners=False)
+    x = torch.nn.functional.grid_sample(x, grid, padding_mode="border", align_corners=False)
+
+    mittel = x.mean(dim=(1, 2, 3), keepdim=True)
+    x = (x - mittel) * (1 + zufall(0.3, 1, 1, 1)) + mittel   # Kontrast bis 30 %
+    x = x + zufall(0.2 * 255, 1, 1, 1)                       # Helligkeit bis 20 %
+    return x.clamp(0, 255).permute(0, 2, 3, 1)
+
+class TrainingsDaten(keras.utils.PyDataset):
+    """Liefert die Trainingsbatches, in jeder Epoche neu gemischt und neu augmentiert."""
+    def __init__(self, x, y, batch_size):
+        super().__init__()
+        self.x, self.y, self.batch_size = x, y, batch_size
+        self.on_epoch_end()
+
+    def __len__(self):
+        return int(np.ceil(len(self.x) / self.batch_size))
+
+    def on_epoch_end(self):
+        self.reihenfolge = np.random.permutation(len(self.x))
+
+    def __getitem__(self, i):
+        idx = self.reihenfolge[i * self.batch_size:(i + 1) * self.batch_size]
+        return augmentieren(torch.from_numpy(self.x[idx]).cuda().float()), self.y[idx]
+
 eingang = keras.Input(shape=(64, 64, 3))
 x = layers.Rescaling(1/255)(eingang)
 x = conv_block(x, 32)    # 64 -> 32
 x = conv_block(x, 64)    # 32 -> 16
 x = conv_block(x, 128)   # 16 -> 8
+x = conv_block(x, 256)   # 8 -> 4
 x = layers.GlobalAveragePooling2D()(x)
 x = layers.Dropout(0.4)(x)
 ausgang = layers.Dense(anzahl_klassen, activation="softmax")(x)
@@ -87,19 +131,22 @@ model.compile(optimizer=keras.optimizers.Adam(1e-3),
 model.summary()
 
 # Validierung während des Trainings: 10 % aus dem Train-Split, damit der Test-Split unberührt bleibt.
-# shuffle=True mischt nur die Batches, nicht die Auswahl für validation_split (das sind immer die letzten 10 %).
-# Darum vorher einmal mischen, sonst bestünde die Validierung nur aus den letzten Klassen.
-rng = np.random.default_rng(42)
-perm = rng.permutation(len(x_train))
-x_train, y_train = x_train[perm], y_train[perm]
+# Die Bilder sind nach Klassen sortiert, daher zufällig auswählen. Die Validierung wird nicht augmentiert.
+perm = np.random.default_rng(42).permutation(len(x_train))
+anzahl_val = len(x_train) // 10
+x_val, y_val = x_train[perm[:anzahl_val]], y_train[perm[:anzahl_val]]
+trainings_daten = TrainingsDaten(x_train[perm[anzahl_val:]], y_train[perm[anzahl_val:]], batch_size=64)
 
-early_stopping = keras.callbacks.EarlyStopping(monitor="val_loss", patience=5, restore_best_weights=True)
+# Lernrate verkleinern, wenn der Validierungs-Loss 3 Epochen stagniert. Early Stopping wartet länger (10 Epochen),
+# damit die kleinere Lernrate noch wirken kann.
+reduce_lr = keras.callbacks.ReduceLROnPlateau(monitor="val_loss", factor=0.3, patience=3, min_lr=1e-5, verbose=1)
+early_stopping = keras.callbacks.EarlyStopping(monitor="val_loss", patience=10, restore_best_weights=True)
 
-history = model.fit(x_train, y_train,
-                    epochs=30,
-                    batch_size=64,
-                    validation_split=0.1,
-                    callbacks=[early_stopping])
+# Die Accuracy pro Epoche wird auf augmentierten Bildern gemessen und kann daher unter val_accuracy liegen.
+history = model.fit(trainings_daten,
+                    epochs=60,
+                    validation_data=(x_val, y_val),
+                    callbacks=[reduce_lr, early_stopping])
 
 train_loss, train_acc = model.evaluate(x_train, y_train, verbose=0)
 test_loss, test_acc = model.evaluate(x_test, y_test, verbose=0)
