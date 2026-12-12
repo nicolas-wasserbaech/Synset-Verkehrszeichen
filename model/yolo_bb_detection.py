@@ -5,7 +5,7 @@
 
 Voraussetzungen:
     pip install ultralytics
-    (für die GPU: torch mit CUDA, z.B. pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128)
+    (für die GPU: torch mit CUDA, z.B. pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130)
     CNN_training.py muss einmal gelaufen sein, damit traffic_sign_model.keras existiert.
 
 GTSDB (German Traffic Sign Detection Benchmark):
@@ -36,7 +36,7 @@ gtsdb_url = 'https://sid.erda.dk/public/archives/ff17dc924eba88d5d01a807357d6614
 cnn_model_path = os.path.join(current_dir, 'traffic_sign_model.keras')
 yolo_model_path = os.path.join(current_dir, 'traffic_sign_yolo.pt')
 
-# Klassennamen genauso wie in model_training.py (model_training.py nicht importieren, sonst startet dort das Training)
+# Klassennamen genauso wie in CNN_training.py (CNN_training.py nicht importieren, sonst startet dort das Training)
 synset_folder = os.path.join(dataset_root, 'SynsetSignsetGermany', 'SynsetSignsetGermany', 'Cycles')
 class_labels = sorted(
     (d for d in os.listdir(synset_folder)
@@ -88,7 +88,7 @@ def read_ground_truth():
 
 def split_of(name):
     # Offizieller Split: 0-599 Training, 600-899 Test. Die letzten 60 Trainingsbilder dienen als Validierung
-    # während des Trainings, damit der Test-Split unberührt bleibt (wie in model_training.py).
+    # während des Trainings, damit der Test-Split unberührt bleibt (wie in CNN_training.py).
     index = int(name[:5])
     if index < 540:
         return 'train'
@@ -286,7 +286,7 @@ if __name__ == '__main__':
     evaluate_yolo(yolo)
 
     if not os.path.exists(cnn_model_path):
-        raise FileNotFoundError(f'{cnn_model_path} fehlt, bitte zuerst model_training.py ausführen.')
+        raise FileNotFoundError(f'{cnn_model_path} fehlt, bitte zuerst CNN_training.py ausführen.')
     cnn = keras.models.load_model(cnn_model_path)
 
     evaluate_pipeline(yolo, cnn, gt)
