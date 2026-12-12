@@ -17,7 +17,7 @@ from sklearn.metrics import confusion_matrix
 # Abbrechen statt still auf der CPU zu trainieren.
 if not torch.cuda.is_available():
     raise RuntimeError("Keine CUDA-GPU gefunden. PyTorch mit CUDA installieren: "
-                       "pip install torch --index-url https://download.pytorch.org/whl/cu130")
+                       "pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130")
 print("Training auf GPU:", torch.cuda.get_device_name(0))
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -43,8 +43,13 @@ def load_split(csv_name):
             rel_path = line.strip()
             if not rel_path:
                 continue
+            # In den CSVs ist je eine Zeile abgeschnitten ('300_cycles.pn'), daher die Endung immer neu setzen.
+            rel_path = os.path.splitext(rel_path)[0] + '.png'
             parts = rel_path.split('\\')
-            img = cv2.imread(os.path.join(dataset_dir, *parts))
+            img_path = os.path.join(dataset_dir, *parts)
+            img = cv2.imread(img_path)
+            if img is None:
+                raise FileNotFoundError(f'Bild aus {csv_name} nicht lesbar: {img_path}')
             img = cv2.resize(img, (64, 64))  # auf 64x64 skalieren
             x.append(img)
             y.append(int(parts[1].split('_')[0]))  # Klassen-ID aus dem Ordnernamen
