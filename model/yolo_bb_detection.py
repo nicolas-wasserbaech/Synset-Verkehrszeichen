@@ -48,8 +48,8 @@ CNN_GROESSE = 64
 IMGSZ = 1280        # Zeichen sind in GTSDB nur 16-128 px groß, daher nicht auf 640 verkleinern
 EPOCHEN = 100
 BATCH = 8
-CONF = 0.25         # Mindest-Konfidenz einer YOLO-Box
-RAND = 0.1          # Rand um die Box beim Ausschneiden; GTSRB-/Synset-Bilder haben ebenfalls etwas Rand ums Zeichen
+CONF = 0.5          # Mindest-Konfidenz einer YOLO-Box; 0.5 halbiert auf dem Val-Split die Fehlalarme gegenüber 0.25
+RAND = 0.25         # Rand um die Box beim Ausschneiden; auf den Bildern 0-599 am besten (97,3 % statt 93,5 % bei 0.1)
 
 
 # === Daten ===
@@ -167,7 +167,11 @@ def crop_box(img, box, rand=RAND):
     y1 = max(0, int(y1 - rand * bh))
     x2 = min(img.shape[1], int(x2 + rand * bw))
     y2 = min(img.shape[0], int(y2 + rand * bh))
-    return cv2.resize(img[y1:y2, x1:x2], (CNN_GROESSE, CNN_GROESSE))
+    crop = img[y1:y2, x1:x2]
+    # Wie resize_img in CNN_training.py: INTER_AREA zum Verkleinern, INTER_LINEAR zum Vergrößern
+    verkleinern = min(crop.shape[:2]) > CNN_GROESSE
+    return cv2.resize(crop, (CNN_GROESSE, CNN_GROESSE),
+                      interpolation=cv2.INTER_AREA if verkleinern else cv2.INTER_LINEAR)
 
 
 def classify_crops(cnn, img, boxes):
