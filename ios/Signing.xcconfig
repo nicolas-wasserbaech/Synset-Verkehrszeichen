@@ -1,0 +1,10 @@
+// Device signing. Put your own values in Local.xcconfig (not in the repo), e.g.:
+//
+//   DEVELOPMENT_TEAM = ABCDE12345
+//   PRODUCT_BUNDLE_IDENTIFIER_APP = de.yourname.verkehrszeichen
+//
+// Team ID: Xcode > Settings > Accounts. With a free account the bundle ID must be globally unique.
+
+PRODUCT_BUNDLE_IDENTIFIER_APP = de.synset.verkehrszeichen
+
+#include? "Local.xcconfig"

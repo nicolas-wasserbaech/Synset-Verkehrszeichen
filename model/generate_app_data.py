@@ -1,11 +1,11 @@
 """Erzeugt die Daten, die die iPhone-App aus den Datensätzen braucht (siehe ios/PLAN.md, Schritt 0).
 
 Läuft nur dort, wo data/ liegt (Windows-PC):
-    ios/Verkehrszeichen/Resources/klassen.json   Klassen-ID -> lesbarer Name und Bildname
-    ios/Testdaten/*.png                          30 GTSDB-Testbilder (nicht im Repo)
-    ios/Testdaten/erwartet.json                  was die Python-Pipeline auf diesen Bildern erkennt
+    ios/Verkehrszeichen/Resources/classes.json   Klassen-ID -> lesbarer Name und Bildname
+    ios/TestData/*.png                          30 GTSDB-Testbilder (nicht im Repo)
+    ios/TestData/expected.json                  was die Python-Pipeline auf diesen Bildern erkennt
 
-Core-ML-Export und Swift-Code müssen auf denselben Bildern dasselbe liefern wie erwartet.json.
+Core-ML-Export und Swift-Code müssen auf denselben Bildern dasselbe liefern wie expected.json.
 """
 import json
 import os
@@ -22,7 +22,7 @@ from yolo_bb_detection import (CONF, RAND, class_labels, classify_crops, cnn_mod
 
 ios_dir = os.path.join(parent_dir, 'ios')
 resources_dir = os.path.join(ios_dir, 'Verkehrszeichen', 'Resources')
-testdaten_dir = os.path.join(ios_dir, 'Testdaten')
+testdaten_dir = os.path.join(ios_dir, 'TestData')
 
 EINGABE = (544, 960)      # Höhe, Breite der YOLO-Eingabe in der App (16:9, durch 32 teilbar)
 NMS_IOU = 0.7
@@ -51,8 +51,8 @@ def write_json(path, daten):
 
 def write_klassen():
     assert len(ANZEIGENAMEN) == len(class_labels)
-    write_json(os.path.join(resources_dir, 'klassen.json'),
-               [dict(id=i, name=name, datensatz_name=label.split('_', 1)[1], bild=f'zeichen_{i:02d}')
+    write_json(os.path.join(resources_dir, 'classes.json'),
+               [dict(id=i, name=name, datensatz_name=label.split('_', 1)[1], bild=f'sign_{i:02d}')
                 for i, (name, label) in enumerate(zip(ANZEIGENAMEN, class_labels))])
 
 
@@ -95,7 +95,7 @@ if __name__ == '__main__':
         bilder.append(dict(datei=datei, breite=img.shape[1], hoehe=img.shape[0], erkannt=detect(yolo, cnn, img),
                            wahr=[dict(box=list(g[:4]), klasse=g[4]) for g in gt[name]]))
 
-    write_json(os.path.join(testdaten_dir, 'erwartet.json'),
+    write_json(os.path.join(testdaten_dir, 'expected.json'),
                dict(hinweis='box = [x1, y1, x2, y2] in Pixeln des Originalbilds',
                     eingabe_hoehe=EINGABE[0], eingabe_breite=EINGABE[1], konfidenz_min=CONF, nms_iou=NMS_IOU,
                     rand=RAND, bilder=bilder))
