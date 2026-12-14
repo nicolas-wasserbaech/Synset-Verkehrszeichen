@@ -1,8 +1,6 @@
 # iPhone-App: Verkehrszeichen live erkennen und aufnehmen
 
-**Als Nächstes am Mac (14.12.2026):** Das CNN hat eine 44. Klasse „Sonstiges“ bekommen und verwirft damit Halteverbote. Die App enthält noch das alte Core-ML-Modell, bis `model/export_coreml.py` auf dem Mac neu gelaufen ist. Danach die Unit-Tests ausführen; `expected.json` gehört schon zum neuen CNN.
-
-Stand: 13.12.2026. Schritte 0 bis 8 sind umgesetzt; Video- und Foto-Aufnahme auf dem iPhone noch vom Nutzer zu prüfen. Weiter mit Schritt 9. Kamera auf dem iPhone geprüft: 30 Bilder/s und 30 Erkennungen/s.
+Stand: 14.12.2026. Schritte 0 bis 8 sind umgesetzt. Das CNN mit der 44. Klasse „Sonstiges“ ist in der App (Core ML: 60/60 gleiche Klasse wie Python, 34/34 Tests auf dem iPhone); Video- und Foto-Aufnahme auf dem iPhone noch vom Nutzer zu prüfen. Weiter mit Schritt 9. Kamera auf dem iPhone geprüft: 30 Bilder/s und 30 Erkennungen/s.
 
 ## Zuerst: Das machst du selbst
 
