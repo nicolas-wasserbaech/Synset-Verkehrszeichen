@@ -4,6 +4,8 @@ import os
 # über PyTorch (CUDA). Muss vor dem ersten Keras-Import gesetzt werden.
 os.environ["KERAS_BACKEND"] = "torch"
 
+import collections
+
 import torch
 import cv2
 import numpy as np
@@ -14,6 +16,10 @@ import random
 import seaborn as sns
 from sklearn.metrics import confusion_matrix
 
+from echte_daten import lade_daten_echt
+from yolo_bb_detection import (SONSTIGES, class_labels, crop_box, download_gtsdb, gtsdb_raw_dir, read_ground_truth,
+                               split_of)
+
 # Abbrechen statt still auf der CPU zu trainieren.
 if not torch.cuda.is_available():
     raise RuntimeError("Keine CUDA-GPU gefunden. PyTorch mit CUDA installieren: "
@@ -23,16 +29,20 @@ print("Training auf GPU:", torch.cuda.get_device_name(0))
 current_dir = os.path.dirname(os.path.abspath(__file__))
 parent_dir = os.path.dirname(current_dir)
 dataset_dir = os.path.join(parent_dir, 'data', 'dataset', 'SynsetSignsetGermany', 'SynsetSignsetGermany')
-folder_path = os.path.join(dataset_dir, 'Cycles')
 csv_dir = os.path.join(dataset_dir, 'CsvFiles')
 
-# Ordner heißen "<id>_<Name>", z.B. "0_Geschwindigkeit20". Die IDs 0-42 entsprechen den 43 GTSRB-Klassen.
-# class_labels[id] liefert den Namen zur Klassen-ID.
-class_labels = sorted(
-    (d for d in os.listdir(folder_path)
-     if os.path.isdir(os.path.join(folder_path, d)) and int(d.split('_')[0]) < 43),
-    key=lambda d: int(d.split('_')[0])
-)
+# Klassen des CNN: 0-42 sind die 43 GTSRB-Zeichen (gleiche IDs wie im Synset-Datensatz), 43 ist "Sonstiges".
+# Ohne Sonstiges müsste das CNN jedes unbekannte Schild einem der 43 Zeichen zuordnen. Als Beispiele dienen
+# die übrigen Synset-Klassen 43-210, vor allem die Halteverbote, und die eigenen Bilder in data/daten_echt/.
+HALTEVERBOTE = (193, 194, 195, 196)
+# Weder bekannt noch Sonstiges: fast gleich wie eines der 43 Zeichen und mit praktisch gleicher Bedeutung
+# (gespiegelte Warnschilder, Verengungen, Pfeile "hier rechts/links", Beginn Tempo-30-/Tempo-20-Zone).
+# Als Sonstiges würden sie dem CNN auch die echten Zeichen abtrainieren.
+NICHT_VERWENDEN = (49, 50, 51, 52, 53, 54, 55, 79, 80, 123, 124)
+# Bilder je übriger Synset-Klasse (Halteverbote: alle 400). Mehr macht Sonstiges zu stark: Mit 60 statt 20 gingen
+# auf den GTSDB-Testbildern mehr bekannte Zeichen verloren.
+JE_SONSTIGES_KLASSE = 20
+GTSDB_WIEDERHOLUNGEN = 3   # echte GTSDB-Zeichen mehrfach verwenden, sonst gehen sie unter den Synset-Bildern unter
 
 def resize_img(img, groesse=64):
     # INTER_AREA mittelt beim Verkleinern über alle Pixel, so bleiben Details wie Ziffern erhalten.
@@ -40,10 +50,12 @@ def resize_img(img, groesse=64):
     verkleinern = min(img.shape[:2]) > groesse
     return cv2.resize(img, (groesse, groesse), interpolation=cv2.INTER_AREA if verkleinern else cv2.INTER_LINEAR)
 
-def load_split(csv_name):
+def load_split(csv_name, je_sonstiges_klasse):
     """Lädt die Bilder, die in einer Split-CSV des Datensatzes stehen.
-    Jede Zeile ist ein relativer Pfad wie 'Cycles\\0_Geschwindigkeit20\\0_cycles.png'."""
-    x, y = [], []
+    Jede Zeile ist ein relativer Pfad wie 'Cycles\\0_Geschwindigkeit20\\0_cycles.png'.
+    Liefert Bilder, Klassen-IDs des CNN und die ursprünglichen Synset-IDs."""
+    x, y, synset_ids = [], [], []
+    geladen = collections.Counter()
     with open(os.path.join(csv_dir, csv_name)) as f:
         for line in f:
             rel_path = line.strip()
@@ -52,18 +64,44 @@ def load_split(csv_name):
             # In den CSVs ist je eine Zeile abgeschnitten ('300_cycles.pn'), daher die Endung immer neu setzen.
             rel_path = os.path.splitext(rel_path)[0] + '.png'
             parts = rel_path.split('\\')
+            synset_id = int(parts[1].split('_')[0])  # Klassen-ID aus dem Ordnernamen
+            if synset_id in NICHT_VERWENDEN:
+                continue
+            if synset_id >= SONSTIGES and synset_id not in HALTEVERBOTE and geladen[synset_id] >= je_sonstiges_klasse:
+                continue
+            geladen[synset_id] += 1
             img_path = os.path.join(dataset_dir, *parts)
             img = cv2.imread(img_path)
             if img is None:
                 raise FileNotFoundError(f'Bild aus {csv_name} nicht lesbar: {img_path}')
             x.append(resize_img(img))  # auf 64x64 skalieren
-            y.append(int(parts[1].split('_')[0]))  # Klassen-ID aus dem Ordnernamen
-    return np.array(x), np.array(y)
+            y.append(min(synset_id, SONSTIGES))
+            synset_ids.append(synset_id)
+    return np.array(x), np.array(y), np.array(synset_ids)
 
 # Vorgegebener Split des Datensatzes (400 Train / 100 Val pro Klasse, keine Überschneidung).
 # Einen separaten Test-Split gibt es im Datensatz nicht, daher dient der Val-Split als Testmenge.
-x_train, y_train = load_split('cyclesGTSRB_train.csv')
-x_test, y_test = load_split('cyclesGTSRB_val.csv')
+x_train, y_train, _ = load_split('cyclesAll_train.csv', JE_SONSTIGES_KLASSE)
+x_test, y_test, synset_test = load_split('cyclesAll_val.csv', JE_SONSTIGES_KLASSE // 4)
+
+def lade_gtsdb_zeichen():
+    """Echte Zeichen aus den GTSDB-Trainingsbildern (0-539). Ohne sie verwirft das CNN gut lesbare echte Zeichen
+    als Sonstiges, weil es nur künstliche Bilder kennt. Die Testbilder 600-899 bleiben unberührt."""
+    download_gtsdb()
+    x, y = [], []
+    for name, boxen in read_ground_truth().items():
+        if boxen and split_of(name) == 'train':
+            img = cv2.imread(os.path.join(gtsdb_raw_dir, name))
+            for *box, klasse in boxen:
+                x.append(crop_box(img, box))
+                y.append(klasse)
+    return np.array(x), np.array(y)
+
+x_gtsdb, y_gtsdb = lade_gtsdb_zeichen()
+
+# Eigene Ausschnitte aus Fahrvideos (ausschnitte_sammeln.py), aufgeteilt nach Fahrten
+(x_echt, y_echt), (x_echt_test, y_echt_test) = lade_daten_echt(resize_img)
+print(f'Echte Bilder: {len(x_gtsdb)} aus GTSDB, {len(x_echt)} eigene (Training), {len(x_echt_test)} eigene (Test)')
 
 # === Training ===
 
@@ -74,7 +112,7 @@ def conv_block(x, filter):
         x = layers.ReLU()(x)
     return layers.MaxPooling2D(2)(x)
 
-anzahl_klassen = 43
+anzahl_klassen = len(class_labels)   # 43 Zeichen + Sonstiges
 
 def augmentieren(x):
     """Verändert jedes Bild eines Batches (N, H, W, 3; Werte 0-255) zufällig, direkt auf der GPU.
@@ -135,7 +173,9 @@ model.summary()
 perm = np.random.default_rng(42).permutation(len(x_train))
 anzahl_val = len(x_train) // 10
 x_val, y_val = x_train[perm[:anzahl_val]], y_train[perm[:anzahl_val]]
-trainings_daten = TrainingsDaten(x_train[perm[anzahl_val:]], y_train[perm[anzahl_val:]], batch_size=64)
+# Echte Bilder nur ins Training: Vom selben Schild gibt es viele ähnliche Bilder, sie wären sonst in beiden Teilen.
+trainings_daten = TrainingsDaten(np.concatenate([x_train[perm[anzahl_val:]], x_echt] + [x_gtsdb] * GTSDB_WIEDERHOLUNGEN),
+                                 np.concatenate([y_train[perm[anzahl_val:]], y_echt] + [y_gtsdb] * GTSDB_WIEDERHOLUNGEN), batch_size=64)
 
 # Lernrate verkleinern, wenn der Validierungs-Loss 3 Epochen stagniert. Early Stopping wartet länger (10 Epochen),
 # damit die kleinere Lernrate noch wirken kann.
@@ -205,10 +245,30 @@ print("Wahres Label:", class_labels[img_test_label])
 # Evaluation mit Confusion Matrix
 
 y_pred = np.argmax(model.predict(x_test, verbose=0), axis=1)
+
+# Halteverbote und Sonstiges gezielt prüfen: In der Gesamtgenauigkeit fallen sie kaum auf.
+def auswertung_sonstiges(titel, wahr, vorhersage):
+    bekannt, sonst = wahr != SONSTIGES, wahr == SONSTIGES
+    print(f'\n=== {titel} ===')
+    if bekannt.any():
+        print(f'Bekannte Zeichen richtig: {np.mean(vorhersage[bekannt] == wahr[bekannt]):.1%}, '
+              f'fälschlich als Sonstiges verworfen: {np.mean(vorhersage[bekannt] == SONSTIGES):.1%}')
+    if sonst.any():
+        print(f'Sonstiges verworfen:      {np.mean(vorhersage[sonst] == SONSTIGES):.1%} von {sonst.sum()}')
+        for k, n in collections.Counter(vorhersage[sonst & (vorhersage != SONSTIGES)]).most_common(5):
+            print(f'  {n:4d}x stattdessen {class_labels[k]}')
+
+auswertung_sonstiges('Synset-Test, alle Klassen', y_test, y_pred)
+halteverbot = np.isin(synset_test, HALTEVERBOTE)
+auswertung_sonstiges('Synset-Test, nur Halteverbote', y_test[halteverbot], y_pred[halteverbot])
+if len(x_echt_test):
+    auswertung_sonstiges('Echte Ausschnitte (TEST_FAHRTEN)', y_echt_test,
+                         np.argmax(model.predict(x_echt_test, verbose=0), axis=1))
+
 mat_nn1 = confusion_matrix(y_test, y_pred, labels=range(anzahl_klassen))
 
 plt.figure(figsize=(14, 12))
-# Bei 43 Klassen wären Zahlen in jeder Zelle unlesbar, daher nur Farbe; Achsen zeigen die Klassen-IDs.
+# Bei 44 Klassen wären Zahlen in jeder Zelle unlesbar, daher nur Farbe; Achsen zeigen die Klassen-IDs.
 sns.heatmap(mat_nn1, square=True, annot=False, cbar=True,
             xticklabels=range(anzahl_klassen), yticklabels=range(anzahl_klassen))
 plt.title('Confusion matrix of the classifier')

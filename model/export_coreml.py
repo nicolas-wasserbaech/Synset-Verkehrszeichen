@@ -5,7 +5,7 @@ Nur auf dem Mac, mit eigener Umgebung (Python 3.12, model/requirements-export.tx
 
 Ergebnis:
     ios/Verkehrszeichen/Models/SignDetector.mlpackage     YOLO, Eingabe RGB 960x544, Ausgabe (1, 5, 10710)
-    ios/Verkehrszeichen/Models/SignClassifier.mlpackage   CNN, Eingabe BGR 64x64, Ausgabe 43 Wahrscheinlichkeiten
+    ios/Verkehrszeichen/Models/SignClassifier.mlpackage   CNN, Eingabe BGR 64x64, Ausgabe 44 Wahrscheinlichkeiten (43 = Sonstiges)
 
 Die Kontrolle rechnet die 30 Testbilder aus ios/TestData/ mit den Core-ML-Modellen und vergleicht mit
 expected.json. Vorverarbeitung, NMS und Zuschnitt sind hier bewusst von Hand geschrieben, genau so,
@@ -67,7 +67,9 @@ def build_cnn():
             schichten += [nn.Conv2d(c, f, 3, padding=1, bias=False), nn.BatchNorm2d(f, eps=1e-3), nn.ReLU()]
             c = f
         schichten.append(nn.MaxPool2d(2))
-    netz = nn.Sequential(*schichten, nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(256, 43), nn.Softmax(1)).eval()
+    anzahl_klassen = k.output_shape[-1]
+    netz = nn.Sequential(*schichten, nn.AdaptiveAvgPool2d(1), nn.Flatten(),
+                         nn.Linear(256, anzahl_klassen), nn.Softmax(1)).eval()
 
     quelle = [s for s in k.layers if s.get_weights()]
     ziel = [s for s in netz if isinstance(s, (nn.Conv2d, nn.BatchNorm2d, nn.Linear))]
@@ -106,7 +108,8 @@ def export_classifier():
         minimum_deployment_target=ct.target.iOS17,
         compute_precision=ct.precision.FLOAT16,
     )
-    modell.short_description = 'Bestimmt eines von 43 Verkehrszeichen (GTSRB-Klassen-IDs). Eingabe 64x64.'
+    modell.short_description = ('Bestimmt eines von 43 Verkehrszeichen (GTSRB-Klassen-IDs) oder 43 = Sonstiges. '
+                                'Eingabe 64x64.')
     modell.input_description['bild'] = 'Ausschnitt um das Zeichen, 64x64'
     modell.output_description['wahrscheinlichkeiten'] = 'Wahrscheinlichkeit je Klasse, Index = Klassen-ID'
     if os.path.exists(classifier_path):

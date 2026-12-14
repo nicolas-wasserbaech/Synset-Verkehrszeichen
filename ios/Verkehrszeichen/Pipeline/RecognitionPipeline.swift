@@ -44,8 +44,8 @@ struct RateCounter {
 @Observable
 final class RecognitionPipeline {
     /// Tracks whose averaged class confidence is lower are not drawn. On the test images every real
-    /// sign scored >= 73 %, the only box below 50 % was a false detection. Mostly catches signs
-    /// outside the 43 classes.
+    /// sign scored >= 73 %, the only box below 50 % was a false detection. Signs outside the
+    /// 43 classes are mostly caught by „Sonstiges“ (`SignClass.otherID`), which is never drawn.
     static let minClassConfidence: Float = 0.5
 
     /// Size of the latest recognized frame, for mapping boxes
@@ -176,7 +176,8 @@ final class RecognitionPipeline {
         }
         frameSize = result.frameSize
         visibleTracks = tracker.current(at: result.time).filter {
-            $0.averaged.confidence >= Self.minClassConfidence
+            let averaged = $0.averaged
+            return averaged.confidence >= Self.minClassConfidence && averaged.classID != SignClass.otherID
         }
     }
 }

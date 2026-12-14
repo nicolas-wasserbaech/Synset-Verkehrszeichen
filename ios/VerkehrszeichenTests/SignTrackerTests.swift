@@ -7,7 +7,7 @@ struct SignTrackerTests {
 
     /// A sign at `x` with `confidence` for `classID`, the rest spread over the other classes.
     static func sign(x: Float = 100, classID: Int = 1, confidence: Float = 0.95) -> RecognizedSign {
-        var p = [Float](repeating: (1 - confidence) / 42, count: 43)
+        var p = [Float](repeating: (1 - confidence) / 43, count: 44)
         p[classID] = confidence
         return RecognizedSign(box: Box(x1: x, y1: 100, x2: x + 40, y2: 140), confidence: 0.8,
                               classification: Classification(probabilities: p))
@@ -28,6 +28,14 @@ struct SignTrackerTests {
         var tracker = SignTracker()
         for i in 0..<10 {
             #expect(tracker.update(with: [Self.sign(confidence: 0.6)], at: Double(i) * 0.05).isEmpty)
+        }
+    }
+
+    @Test func otherSignsNeverConfirm() {
+        // e.g. a no-parking sign: the CNN is sure it is none of the 43 signs
+        var tracker = SignTracker()
+        for i in 0..<10 {
+            #expect(tracker.update(with: [Self.sign(classID: SignClass.otherID)], at: Double(i) * 0.05).isEmpty)
         }
     }
 
