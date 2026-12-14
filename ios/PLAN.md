@@ -1,5 +1,7 @@
 # iPhone-App: Verkehrszeichen live erkennen und aufnehmen
 
+**Als Nächstes am Mac (14.12.2026):** Das CNN hat eine 44. Klasse „Sonstiges“ bekommen und verwirft damit Halteverbote. Die App enthält noch das alte Core-ML-Modell, bis `model/export_coreml.py` auf dem Mac neu gelaufen ist. Danach die Unit-Tests ausführen; `expected.json` gehört schon zum neuen CNN.
+
 Stand: 13.12.2026. Schritte 0 bis 8 sind umgesetzt; Video- und Foto-Aufnahme auf dem iPhone noch vom Nutzer zu prüfen. Weiter mit Schritt 9. Kamera auf dem iPhone geprüft: 30 Bilder/s und 30 Erkennungen/s.
 
 ## Zuerst: Das machst du selbst
@@ -63,7 +65,7 @@ Rahmen: Uni-/Schulpräsentation, kein App Store, eigener Mac, iPhone 15 oder neu
 | Datei | Inhalt |
 |---|---|
 | `model/traffic_sign_yolo.pt` | YOLO26n, findet Zeichen (eine Klasse „Verkehrszeichen“), trainiert auf GTSDB mit 1280 px |
-| `model/traffic_sign_model.keras` | CNN, bestimmt eine von 43 Klassen, Eingabe 64x64, trainiert auf künstlichen Synset-Bildern (98,7 % auf deren Testbildern, 98,6 % auf echten GTSDB-Zeichen) |
+| `model/traffic_sign_model.keras` | CNN, bestimmt eine von 43 Klassen oder 43 = „Sonstiges“ (z. B. Halteverbot, wird nie angezeigt), Eingabe 64x64, trainiert auf künstlichen Synset-Bildern und den echten Zeichen der GTSDB-Bilder 0–539 (98,1 % auf den Synset-Testbildern, 361 von 361 auf den GTSDB-Testbildern 600–899) |
 | `model/yolo_bb_detection.py` | Python-Pipeline. Vorlage für Swift: `crop_box`, `detect_and_classify`, `iou`, `CONF = 0.5`, `RAND = 0.25` |
 | `model/CNN_training.py` | Aufbau und Training des CNN (startet beim Import das Training, also nicht importieren) |
 
@@ -85,7 +87,7 @@ Kamera oder Video (1920x1080)
 
 ### Gemessene Grundlagen
 
-Auf den 300 GTSDB-Testbildern (Box + Klasse):
+Auf den 300 GTSDB-Testbildern (Box + Klasse), gemessen mit dem alten CNN ohne „Sonstiges“:
 
 | YOLO-Variante | Precision | Recall |
 |---|---|---|
@@ -174,6 +176,7 @@ Umgesetzt:
 Umgesetzt in `Pipeline/SignTracker.swift`:
 - Zuordnung gierig nach bester IoU, Schwelle 0,3 (niedriger als NMS, weil Schilder sich zwischen Bildern bewegen und wachsen).
 - Ein Track verfällt nach 0,5 s ohne Treffer, unabhängig von der Erkennungsrate.
+- „Sonstiges“ (`SignClass.otherID`) wird nie bestätigt und nie gezeichnet.
 - Bestätigt nach 3 Treffern und mindestens 70 % gemittelter Sicherheit; gemeldet einmal je Track (erneut nur, wenn die gemittelte Klasse wechselt).
 - `SignHistory`: zuletzt bestätigte Zeichen, neueste zuerst, höchstens 4. Dieselbe Klasse innerhalb von 5 s gilt als dasselbe Schild (z. B. wenn ein Track abreißt).
 - Anzeige: Boxen zeigen die gemittelte Klasse des Tracks, grün = bestätigt, gelb = noch nicht. Ausgeblendet unter 50 % gemittelter Sicherheit. Einfache Textliste der bestätigten Zeichen (`SignPanel`), wird in Schritt 7 gestaltet.
@@ -222,7 +225,7 @@ Umgesetzt:
 
 - **Geschwindigkeit ist noch offen.** Ultralytics nennt für YOLO26n bei 640 px 3,8 ms pro Bild auf einem iPhone 17 Pro. Für iPhone 15/16 und 960 px wurden keine Messwerte gefunden. Die Aufnahme kostet zusätzlich Leistung und Wärme.
 - **Reichweite:** Geschätzt wird ein 60-cm-Schild ab etwa 35 m erkannt. Bei 100 km/h bleibt gut eine Sekunde.
-- **Nur 43 Zeichen:** Halteverbot, Radweg, Ortsschild usw. kennt das CNN nicht. Sie können falsch zugeordnet werden; Schritt 6 fängt nur einen Teil ab.
+- **Nur 43 Zeichen:** Halteverbot, Radweg, Ortsschild usw. soll das CNN als „Sonstiges“ verwerfen. Auf GTSDB gelang das bei 12 von 13 echten Halteverboten; Fehltreffer wie Logos oder Hausgiebel rutschen noch eher durch. Besser wird es mit eigenen Ausschnitten (`model/ausschnitte_sammeln.py`).
 - **Andere Kamera:** GTSDB wurde nicht mit einem iPhone aufgenommen. Nacht, Regen und Spiegelungen in der Scheibe sind ungetestet.
 - **Datenschutz:** Aufnahmen zeigen Kennzeichen und Personen. Dauerhaftes, anlassloses Filmen im Straßenverkehr ist in Deutschland datenschutzrechtlich unzulässig. Deshalb nur kurze, bewusst gestartete Aufnahmen, kein automatischer Start, und Kennzeichen und Gesichter vor dem Zeigen oder Veröffentlichen unkenntlich machen.
 - **Im Auto:** iPhone fest in der Halterung, Bedienung nur durch Beifahrer. Es ist eine Demo, kein Fahrassistent.
@@ -268,7 +271,7 @@ for f in (32, 64, 128, 256):
         schichten += [nn.Conv2d(c, f, 3, padding=1, bias=False), nn.BatchNorm2d(f, eps=1e-3), nn.ReLU()]
         c = f
     schichten.append(nn.MaxPool2d(2))
-netz = nn.Sequential(*schichten, nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(256, 43), nn.Softmax(1)).eval()
+netz = nn.Sequential(*schichten, nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(256, k.output_shape[-1]), nn.Softmax(1)).eval()
 
 quelle = [s for s in k.layers if s.get_weights()]
 ziel = [s for s in netz if isinstance(s, (nn.Conv2d, nn.BatchNorm2d, nn.Linear))]

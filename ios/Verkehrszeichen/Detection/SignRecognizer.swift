@@ -8,7 +8,7 @@ nonisolated struct RecognizedSign: Sendable {
     let box: Box
     /// YOLO confidence that this is a sign
     let confidence: Float
-    /// All 43 probabilities, averaged over frames in step 6
+    /// Probabilities of the 43 signs and „Sonstiges“ (`SignClass.otherID`), averaged over frames in step 6
     let classification: Classification
 
     var classID: Int { classification.classID }

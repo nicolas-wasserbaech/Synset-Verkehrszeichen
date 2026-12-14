@@ -4,6 +4,10 @@ import Foundation
 
 /// One entry of `classes.json`.
 nonisolated struct SignClass: Decodable, Sendable, Identifiable {
+    /// CNN class „Sonstiges“: YOLO found something that is none of the 43 signs (e.g. no-parking signs).
+    /// Never shown, so not in `classes.json`.
+    static let otherID = 43
+
     let id: Int
     /// German display name, e.g. „Tempo 30“
     let name: String
@@ -17,7 +21,7 @@ nonisolated struct SignClass: Decodable, Sendable, Identifiable {
         case image = "bild"
     }
 
-    /// All 43 classes, index = class ID.
+    /// The 43 classes the app can show, index = class ID.
     static func loadAll() throws -> [SignClass] {
         guard let url = Bundle(for: Classifier.self).url(forResource: "classes", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)

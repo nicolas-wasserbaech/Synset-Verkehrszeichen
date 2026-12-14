@@ -50,7 +50,8 @@ nonisolated struct ConfirmedSign: Identifiable, Sendable {
 ///
 /// Boxes are matched to tracks by IoU, CNN probabilities are averaged per track. A track is confirmed
 /// after `minHits` hits with a mean confidence of at least `minConfidence`. This suppresses flicker and
-/// single false detections. Start values, to be tuned on real driving videos.
+/// single false detections. Tracks averaging to „Sonstiges“ are never confirmed.
+/// Start values, to be tuned on real driving videos.
 nonisolated struct SignTracker {
     var minHits = 3
     var minConfidence: Float = 0.7
@@ -88,7 +89,8 @@ nonisolated struct SignTracker {
         var confirmed: [ConfirmedSign] = []
         for i in tracks.indices {
             let averaged = tracks[i].averaged
-            guard tracks[i].hits >= minHits, averaged.confidence >= minConfidence else { continue }
+            guard tracks[i].hits >= minHits, averaged.confidence >= minConfidence,
+                  averaged.classID != SignClass.otherID else { continue }
             tracks[i].isConfirmed = true
             if tracks[i].reportedClassID != averaged.classID {
                 tracks[i].reportedClassID = averaged.classID

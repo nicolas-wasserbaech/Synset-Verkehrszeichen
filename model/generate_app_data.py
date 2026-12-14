@@ -17,7 +17,7 @@ import cv2
 import keras
 from ultralytics import YOLO
 
-from yolo_bb_detection import (CONF, RAND, class_labels, classify_crops, cnn_model_path, gtsdb_raw_dir,
+from yolo_bb_detection import (CONF, RAND, SONSTIGES, class_labels, classify_crops, cnn_model_path, gtsdb_raw_dir,
                                parent_dir, read_ground_truth, split_of, yolo_model_path)
 
 ios_dir = os.path.join(parent_dir, 'ios')
@@ -50,10 +50,11 @@ def write_json(path, daten):
 
 
 def write_klassen():
-    assert len(ANZEIGENAMEN) == len(class_labels)
+    # Ohne Sonstiges: Die App zeigt diese Klasse nie an
+    assert len(ANZEIGENAMEN) == SONSTIGES
     write_json(os.path.join(resources_dir, 'classes.json'),
                [dict(id=i, name=name, datensatz_name=label.split('_', 1)[1], bild=f'sign_{i:02d}')
-                for i, (name, label) in enumerate(zip(ANZEIGENAMEN, class_labels))])
+                for i, (name, label) in enumerate(zip(ANZEIGENAMEN, class_labels[:SONSTIGES]))])
 
 
 def select_images(gt):

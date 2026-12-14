@@ -43,6 +43,10 @@ class_labels = sorted(
      if os.path.isdir(os.path.join(synset_folder, d)) and int(d.split('_')[0]) < 43),
     key=lambda d: int(d.split('_')[0])
 )
+# Zusätzliche Klasse für alles, was YOLO findet, aber keines der 43 Zeichen ist (z.B. Halteverbote).
+# Solche Treffer werden verworfen. Nicht mit der Synset-Klasse 43 (Geschwindigkeit5) verwechseln.
+SONSTIGES = len(class_labels)
+class_labels.append(f'{SONSTIGES}_Sonstiges')
 
 CNN_GROESSE = 64
 IMGSZ = 1280        # Zeichen sind in GTSDB nur 16-128 px groß, daher nicht auf 640 verkleinern
@@ -159,15 +163,20 @@ def evaluate_yolo(model):
 
 # === Pipeline YOLO -> CNN ===
 
-def crop_box(img, box, rand=RAND):
-    """Schneidet die Box mit etwas Rand aus und skaliert auf die Eingangsgröße des CNN."""
+def cut_box(img, box, rand=RAND):
+    """Schneidet die Box mit etwas Rand aus, in Originalgröße."""
     x1, y1, x2, y2 = box
     bw, bh = x2 - x1, y2 - y1
     x1 = max(0, int(x1 - rand * bw))
     y1 = max(0, int(y1 - rand * bh))
     x2 = min(img.shape[1], int(x2 + rand * bw))
     y2 = min(img.shape[0], int(y2 + rand * bh))
-    crop = img[y1:y2, x1:x2]
+    return img[y1:y2, x1:x2]
+
+
+def crop_box(img, box, rand=RAND):
+    """Schneidet die Box mit etwas Rand aus und skaliert auf die Eingangsgröße des CNN."""
+    crop = cut_box(img, box, rand)
     # Wie resize_img in CNN_training.py: INTER_AREA zum Verkleinern, INTER_LINEAR zum Vergrößern
     verkleinern = min(crop.shape[:2]) > CNN_GROESSE
     return cv2.resize(crop, (CNN_GROESSE, CNN_GROESSE),
@@ -184,7 +193,8 @@ def classify_crops(cnn, img, boxes):
 
 
 def detect_and_classify(yolo, cnn, img, conf=CONF):
-    """img: BGR-Bild. Liefert eine Liste von Dicts mit box, det_conf, klasse, klassen_prob."""
+    """img: BGR-Bild. Liefert eine Liste von Dicts mit box, det_conf, klasse, klassen_prob.
+    Enthält auch Treffer der Klasse SONSTIGES; wer nur die 43 Zeichen will, muss sie verwerfen."""
     result = yolo.predict(img, imgsz=IMGSZ, conf=conf, verbose=False)[0]
     boxes = result.boxes.xyxy.cpu().numpy()
     det_conf = result.boxes.conf.cpu().numpy()
@@ -205,10 +215,11 @@ def evaluate_pipeline(yolo, cnn, gt, iou_schwelle=0.5):
     """Bewertet die gesamte Pipeline auf dem Test-Split.
     - CNN allein: Genauigkeit auf den echten (Ground-Truth-)Boxen, zeigt die Lücke Synset -> echte Fotos.
     - Pipeline: Eine Detektion zählt als Treffer, wenn IoU >= 0.5 mit einem echten Zeichen;
-      für Treffer wird zusätzlich geprüft, ob das CNN die richtige Klasse nennt."""
+      für Treffer wird zusätzlich geprüft, ob das CNN die richtige Klasse nennt.
+    - Gesamt: ohne Treffer, die das CNN als Sonstiges verwirft, also das, was am Ende angezeigt wird."""
     test_names = [n for n in gt if split_of(n) == 'test']
     cnn_richtig = cnn_gesamt = 0
-    tp = fp = fn = tp_klasse_richtig = 0
+    tp = fp = fn = tp_klasse_richtig = verworfen_tp = verworfen_fp = 0
     bilder_richtig = 0   # Bildebene: "Zeichen vorhanden ja/nein" korrekt
 
     for name in test_names:
@@ -223,7 +234,8 @@ def evaluate_pipeline(yolo, cnn, gt, iou_schwelle=0.5):
 
         # Gesamte Pipeline, gierige Zuordnung nach absteigender Detektions-Konfidenz
         detections = sorted(detect_and_classify(yolo, cnn, img), key=lambda d: -d['det_conf'])
-        bilder_richtig += int(bool(detections) == bool(gt_boxes))
+        angezeigt = [d for d in detections if d['klasse'] != SONSTIGES]
+        bilder_richtig += int(bool(angezeigt) == bool(gt_boxes))
         frei = list(range(len(gt_boxes)))
         for d in detections:
             ious = [iou(d['box'], gt_boxes[j][:4]) for j in frei]
@@ -231,8 +243,10 @@ def evaluate_pipeline(yolo, cnn, gt, iou_schwelle=0.5):
                 j = frei.pop(int(np.argmax(ious)))
                 tp += 1
                 tp_klasse_richtig += int(d['klasse'] == gt_boxes[j][4])
+                verworfen_tp += int(d['klasse'] == SONSTIGES)
             else:
                 fp += 1
+                verworfen_fp += int(d['klasse'] == SONSTIGES)
         fn += len(frei)
 
     print(f'\n=== Auswertung Test-Split ({len(test_names)} Bilder) ===')
@@ -240,7 +254,9 @@ def evaluate_pipeline(yolo, cnn, gt, iou_schwelle=0.5):
     print(f'CNN auf echten Boxen:   Accuracy {cnn_richtig / max(cnn_gesamt, 1):.1%} ({cnn_richtig}/{cnn_gesamt})')
     print(f'YOLO-Detektion:         Precision {tp / max(tp + fp, 1):.1%}  Recall {tp / max(tp + fn, 1):.1%}')
     print(f'CNN auf YOLO-Treffern:  Accuracy {tp_klasse_richtig / max(tp, 1):.1%}')
-    print(f'Gesamt (Box + Klasse):  Precision {tp_klasse_richtig / max(tp + fp, 1):.1%}  '
+    print(f'Als Sonstiges verworfen: {verworfen_fp} von {fp} Fehltreffern, {verworfen_tp} von {tp} echten Zeichen')
+    print(f'Gesamt (Box + Klasse):  Precision '
+          f'{tp_klasse_richtig / max(tp + fp - verworfen_tp - verworfen_fp, 1):.1%}  '
           f'Recall {tp_klasse_richtig / max(tp + fn, 1):.1%}')
 
 
@@ -248,7 +264,7 @@ def show_example(yolo, cnn, gt):
     """Zeigt ein zufälliges Testbild mit Zeichen: grün = Vorhersage, rot = Ground Truth."""
     name = random.choice([n for n in gt if split_of(n) == 'test' and gt[n]])
     img = cv2.imread(os.path.join(gtsdb_raw_dir, name))
-    detections = detect_and_classify(yolo, cnn, img)
+    detections = [d for d in detect_and_classify(yolo, cnn, img) if d['klasse'] != SONSTIGES]
 
     vis = img.copy()
     for x1, y1, x2, y2, _ in gt[name]:
