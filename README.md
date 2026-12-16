@@ -52,7 +52,7 @@ Measured on 300 street photos with 361 signs that were not used for training (GT
 
 Some settings were chosen based on these test photos, so the values are rather optimistic.
 
-Night, rain and reflections in the windshield have not been tested. In portrait mode, signs are recognized later than in landscape mode. The app is a demo, not a driver assistance system.
+Accuracy at night, in rain and with reflections in the windshield has not been measured. In portrait mode, signs are recognized later than in landscape mode. The app is a demo, not a driver assistance system.
 
 ## Project structure
 
