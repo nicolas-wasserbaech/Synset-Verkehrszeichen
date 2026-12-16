@@ -1,3 +1,4 @@
+
 # Traffic Sign Recognition
 
 <img src="ios/Verkehrszeichen/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="110" align="right" alt="App icon">
@@ -8,6 +9,9 @@ The app can:
 - recognize signs live with the camera or in existing videos and photos
 - record the drive as a video or photo, including the boxes
 - list all recognized signs in a history
+
+
+https://github.com/user-attachments/assets/ef8bdab4-6b53-4893-8468-6360a28ef927
 
 ## How it works
 
