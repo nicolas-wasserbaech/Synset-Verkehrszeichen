@@ -21,7 +21,7 @@ daten_echt_dir = os.path.join(parent_dir, 'data', 'daten_echt')
 # Fahrten (Dateiname des Videos ohne Endung), die nur zum Testen dienen und nie ins Training kommen.
 # Nach Fahrten trennen, nicht nach Bildern: Sonst landet dasselbe Schild aus zwei benachbarten Bildern
 # in beiden Teilen, und die Testgenauigkeit sieht besser aus, als sie ist.
-TEST_FAHRTEN = {'fahrt5'}
+TEST_FAHRTEN = {'IMG_2082'}
 
 BILD_ENDUNGEN = ('.png', '.jpg', '.jpeg')
 

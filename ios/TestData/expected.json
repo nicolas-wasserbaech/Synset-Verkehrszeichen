@@ -152,7 +152,7 @@
           ],
           "konfidenz": 0.8298,
           "klasse": 32,
-          "klassen_konfidenz": 1.0
+          "klassen_konfidenz": 0.998
         },
         {
           "box": [
@@ -163,7 +163,7 @@
           ],
           "konfidenz": 0.7529,
           "klasse": 32,
-          "klassen_konfidenz": 0.9998
+          "klassen_konfidenz": 0.9903
         }
       ],
       "wahr": [
@@ -244,7 +244,7 @@
           ],
           "konfidenz": 0.8322,
           "klasse": 15,
-          "klassen_konfidenz": 1.0
+          "klassen_konfidenz": 0.9981
         }
       ],
       "wahr": [
@@ -313,7 +313,7 @@
           ],
           "konfidenz": 0.8522,
           "klasse": 2,
-          "klassen_konfidenz": 1.0
+          "klassen_konfidenz": 0.9995
         }
       ],
       "wahr": [
@@ -469,7 +469,7 @@
           ],
           "konfidenz": 0.884,
           "klasse": 35,
-          "klassen_konfidenz": 0.9997
+          "klassen_konfidenz": 0.9999
         },
         {
           "box": [
@@ -480,7 +480,7 @@
           ],
           "konfidenz": 0.8617,
           "klasse": 35,
-          "klassen_konfidenz": 0.9997
+          "klassen_konfidenz": 1.0
         },
         {
           "box": [
@@ -609,7 +609,7 @@
           ],
           "konfidenz": 0.7934,
           "klasse": 4,
-          "klassen_konfidenz": 0.9979
+          "klassen_konfidenz": 1.0
         }
       ],
       "wahr": [
@@ -656,7 +656,7 @@
           ],
           "konfidenz": 0.5403,
           "klasse": 39,
-          "klassen_konfidenz": 0.9991
+          "klassen_konfidenz": 0.9987
         }
       ],
       "wahr": [
@@ -685,7 +685,7 @@
           ],
           "konfidenz": 0.8772,
           "klasse": 5,
-          "klassen_konfidenz": 0.9999
+          "klassen_konfidenz": 1.0
         },
         {
           "box": [
@@ -696,7 +696,7 @@
           ],
           "konfidenz": 0.872,
           "klasse": 5,
-          "klassen_konfidenz": 1.0
+          "klassen_konfidenz": 0.9997
         },
         {
           "box": [
@@ -765,7 +765,7 @@
           ],
           "konfidenz": 0.8518,
           "klasse": 7,
-          "klassen_konfidenz": 0.9998
+          "klassen_konfidenz": 1.0
         }
       ],
       "wahr": [
@@ -814,7 +814,7 @@
           ],
           "konfidenz": 0.8727,
           "klasse": 10,
-          "klassen_konfidenz": 0.9987
+          "klassen_konfidenz": 1.0
         },
         {
           "box": [
@@ -974,7 +974,7 @@
           ],
           "konfidenz": 0.5667,
           "klasse": 43,
-          "klassen_konfidenz": 0.9978
+          "klassen_konfidenz": 1.0
         }
       ],
       "wahr": [
@@ -1031,8 +1031,8 @@
             606.53
           ],
           "konfidenz": 0.8149,
-          "klasse": 38,
-          "klassen_konfidenz": 0.8924
+          "klasse": 43,
+          "klassen_konfidenz": 0.8419
         }
       ],
       "wahr": [
@@ -1101,7 +1101,7 @@
           ],
           "konfidenz": 0.8924,
           "klasse": 3,
-          "klassen_konfidenz": 0.9987
+          "klassen_konfidenz": 0.9997
         },
         {
           "box": [
@@ -1168,7 +1168,7 @@
           ],
           "konfidenz": 0.8996,
           "klasse": 11,
-          "klassen_konfidenz": 0.9999
+          "klassen_konfidenz": 1.0
         }
       ],
       "wahr": [
@@ -1206,7 +1206,7 @@
           ],
           "konfidenz": 0.9166,
           "klasse": 4,
-          "klassen_konfidenz": 0.9999
+          "klassen_konfidenz": 1.0
         },
         {
           "box": [
@@ -1217,7 +1217,7 @@
           ],
           "konfidenz": 0.8665,
           "klasse": 30,
-          "klassen_konfidenz": 0.9999
+          "klassen_konfidenz": 1.0
         }
       ],
       "wahr": [
@@ -1277,7 +1277,7 @@
           ],
           "konfidenz": 0.8212,
           "klasse": 34,
-          "klassen_konfidenz": 0.9999
+          "klassen_konfidenz": 1.0
         },
         {
           "box": [
@@ -1433,7 +1433,7 @@
           ],
           "konfidenz": 0.8695,
           "klasse": 29,
-          "klassen_konfidenz": 0.9979
+          "klassen_konfidenz": 0.9965
         }
       ],
       "wahr": [

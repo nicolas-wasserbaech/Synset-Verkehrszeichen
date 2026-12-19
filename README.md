@@ -40,6 +40,8 @@ The CNN consists of four blocks with two convolutional layers each (32, 64, 128 
 
 YOLO also finds signs that the CNN does not know, such as no-stopping signs. The additional class "Other" exists for these cases. Without it, the CNN would have to assign them to one of the 43 signs. With it, most of them are filtered out and not shown.
 
+The number of recognized signs is limited by the GTSDB dataset. GTSDB only marks the 43 signs, so these are the only ones with real photos for training and testing. YOLO was trained only on these 43 signs and treated all other signs in the photos as background. It therefore finds other signs less reliably. Synset contains 211 sign classes, so the CNN could learn more, but a new sign would also need YOLO to be retrained with photos in which that sign is marked.
+
 Tracking follows each sign across several frames. A sign only counts as confirmed once it has been found three times and the CNN is at least 70% certain on average. This prevents flickering and isolated false alarms.
 
 ## Results
