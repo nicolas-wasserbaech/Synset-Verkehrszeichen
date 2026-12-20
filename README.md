@@ -11,7 +11,7 @@ The app can:
 
 https://github.com/user-attachments/assets/6ad1efac-04c0-4805-a0a0-32e57eba5c03
 
-https://github.com/user-attachments/assets/ef8bdab4-6b53-4893-8468-6360a28ef927
+https://github.com/user-attachments/assets/51789d03-bc2e-4a8f-9fdd-4a7a8e2f32af
 
 ## How it works
 
