@@ -1,4 +1,4 @@
-# XcodeGen spec (PLAN.md, step 2). The .xcodeproj is generated and not in the repo:
+# XcodeGen spec. The .xcodeproj is generated and not in the repo:
 #   cd ios && xcodegen
 # Signing: Signing.xcconfig reads your team ID from Local.xcconfig (not in the repo, template there).
 name: Verkehrszeichen

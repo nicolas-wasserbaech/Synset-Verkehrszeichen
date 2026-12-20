@@ -1,4 +1,4 @@
-"""Erzeugt die Daten, die die iPhone-App aus den Datensätzen braucht (siehe ios/PLAN.md, Schritt 0).
+"""Erzeugt die Daten, die die iPhone-App aus den Datensätzen braucht.
 
 Läuft nur dort, wo data/ liegt (Windows-PC):
     ios/Verkehrszeichen/Resources/classes.json   Klassen-ID -> lesbarer Name und Bildname

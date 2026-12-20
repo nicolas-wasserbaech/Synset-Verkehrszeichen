@@ -15,7 +15,7 @@ enum RecordingError: LocalizedError {
     }
 }
 
-/// Writes frames with overlay to a HEVC movie (PLAN.md, step 8).
+/// Writes frames with overlay to a HEVC movie.
 ///
 /// Size follows the first frame; later frames of another size are fitted in with black bars.
 /// The file is written in fragments so a crash loses at most the last two seconds.

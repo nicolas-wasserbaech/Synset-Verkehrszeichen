@@ -1,4 +1,4 @@
-# Nur für den Core-ML-Export auf dem Mac (siehe ios/PLAN.md, Schritt 1). Python 3.12.
+# Nur für den Core-ML-Export auf dem Mac. Python 3.12.
 #   python3.12 -m venv .venv-export
 #   .venv-export/bin/pip install -r model/requirements-export.txt
 #   .venv-export/bin/python model/export_coreml.py

@@ -1,4 +1,4 @@
-"""Exportiert YOLO und CNN nach Core ML und prüft das Ergebnis (siehe ios/PLAN.md, Schritt 1).
+"""Exportiert YOLO und CNN nach Core ML und prüft das Ergebnis.
 
 Nur auf dem Mac, mit eigener Umgebung (Python 3.12, model/requirements-export.txt):
     .venv-export/bin/python model/export_coreml.py
@@ -48,7 +48,7 @@ UNSICHER = 0.5          # Klassenabweichung nur dann als Fehler werten, wenn Pyt
 # === Export ===
 
 def export_detector():
-    """YOLO mit Ultralytics exportieren. nms bleibt ungesetzt: NMS rechnen wir selbst (siehe PLAN.md)."""
+    """YOLO mit Ultralytics exportieren. nms bleibt ungesetzt: NMS rechnet die App selbst, die NMS-freie Ausgabe verliert Recall."""
     pfad = str(YOLO(yolo_model_path).export(format='coreml', imgsz=EINGABE, quantize=16))
     modell = ct.models.MLModel(pfad, skip_model_load=True)
     modell.short_description = 'Findet Verkehrszeichen (YOLO26n, GTSDB). Ausgabe: Mitte x, Mitte y, Breite, Höhe, Konfidenz.'
@@ -59,7 +59,7 @@ def export_detector():
 
 
 def build_cnn():
-    """Baut das Keras-CNN in PyTorch nach und überträgt die Gewichte (Code aus PLAN.md, Anhang)."""
+    """Baut das Keras-CNN in PyTorch nach und überträgt die Gewichte."""
     k = keras.models.load_model(cnn_model_path)
     schichten, c = [], 3
     for f in (32, 64, 128, 256):

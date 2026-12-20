@@ -27,6 +27,6 @@ struct ProjectTests {
     @Test func testDataIsBundled() throws {
         let files = try FileManager.default.contentsOfDirectory(atPath: TestData.folder.path)
         #expect(files.contains("expected.json"))
-        #expect(files.filter { $0.hasSuffix(".png") }.count == 30, "Test images missing, see PLAN.md")
+        #expect(files.filter { $0.hasSuffix(".png") }.count == 30, "Test images missing: the 30 GTSDB test images from expected.json go to ios/TestData/ as .png")
     }
 }

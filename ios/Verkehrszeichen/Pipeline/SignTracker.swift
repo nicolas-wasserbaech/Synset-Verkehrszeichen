@@ -46,7 +46,7 @@ nonisolated struct ConfirmedSign: Identifiable, Sendable {
     var date = Date()
 }
 
-/// Follows signs across frames and confirms them (PLAN.md, step 6).
+/// Follows signs across frames and confirms them.
 ///
 /// Boxes are matched to tracks by IoU, CNN probabilities are averaged per track. A track is confirmed
 /// after `minHits` hits with a mean confidence of at least `minConfidence`. This suppresses flicker and
